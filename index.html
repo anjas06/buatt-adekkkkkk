@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My Beloved</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #ffdde1;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 700px;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      color: #b30059;
+      margin-bottom: 10px;
+    }
+
+    #countdown {
+      font-size: clamp(1.3rem, 4vw, 2rem);
+      font-weight: bold;
+      color: #7a003c;
+      margin-bottom: 25px;
+    }
+
+    video {
+  width: 100%;
+  max-width: 600px;
+  border-radius: 15px;
+  display: none;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+
+    .falling {
+      position: fixed;
+      top: -50px;
+      user-select: none;
+      pointer-events: none;
+      animation: fall linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes fall {
+      from { transform: translateY(-50px); }
+      to   { transform: translateY(110vh); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Rahasiaaaaa..... wleee :p
+
+      <br>
+      Kalau ngantuk bobo ajaaa 😋😋😋
+    </h1>
+    <div id="countdown">Loading...</div>
+
+    <video id="birthdayVideo" controls>
+      <source src="mylove.mp4" type="video/mp4">
+      Browser kamu tidak mendukung video.
+    </video>
+  </div>
+
+  <script>
+    const targetDate = new Date("2025-12-19 22:12:50").getTime();
+    const countdownEl = document.getElementById("countdown");
+    const video = document.getElementById("birthdayVideo");
+
+    const timer = setInterval(() => {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+  clearInterval(timer);
+  countdownEl.innerHTML = "Selamat Ulang Tahun 🎉❤️";
+
+  video.style.display = "block";
+  video.play();
+
+
+  setTimeout(() => {
+    video.style.opacity = "1";
+  }, 100);
+
+  video.addEventListener("ended", () => {
+    location.href = "halaman2.html";
+  });
+
+  return;
+}
+
+
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      countdownEl.innerHTML =
+        `${days} hari ${hours} jam ${minutes} menit ${seconds} detik`;
+    }, 1000);
+
+
+    const icons = ["🌹","💖","💗","💘","🌸"];
+    setInterval(() => {
+      const el = document.createElement("div");
+      el.className = "falling";
+      el.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.fontSize = (Math.random() * 20 + 20) + "px";
+      el.style.animationDuration = (Math.random() * 3 + 4) + "s";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 7000);
+    }, 500);
+  </script>
+
+</body>
+</html>

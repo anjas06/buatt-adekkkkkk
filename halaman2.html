@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selamat Ulang Tahun 💖</title>
+
+<style>
+:root {
+  --pink-main: #ff4d88;
+  --pink-soft: #ffe6f2;
+  --pink-text: #7a003c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--pink-soft);
+  font-family: "Segoe UI", Arial, sans-serif;
+  text-align: center;
+  animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 20px 15px 40px;
+}
+
+
+h1 {
+  margin: 25px 0 15px;
+  color: #c2005c;
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+}
+
+
+#playBtn {
+  margin: 10px auto 25px;
+  padding: 14px 32px;
+  font-size: 1.05rem;
+  background: linear-gradient(135deg, #ff4d88, #ff80ab);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(255,77,136,0.35);
+  transition: transform .2s, box-shadow .2s, opacity .2s;
+}
+
+#playBtn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 25px rgba(255,77,136,0.45);
+}
+
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin: 20px 0 30px;
+}
+
+.gallery img {
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+}
+
+
+.text-box {
+  background: white;
+  padding: 22px 20px;
+  border-radius: 16px;
+  color: var(--pink-text);
+  font-size: clamp(1rem, 4vw, 1.1rem);
+  line-height: 1.7;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+
+@media (min-width: 600px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.falling-flower {
+  position: fixed;
+  top: -40px;
+  pointer-events: none;
+  user-select: none;
+  animation: fall linear forwards;
+  opacity: 0.8;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-40px) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" src="HBD_INSTRUMENTAL.mp3" loop></audio>
+
+<div class="container">
+
+  <h1>For My Most Beautiful Beloved 💖</h1>
+
+  <button id="playBtn">▶ Putar Lagu</button>
+
+  <div class="gallery">
+    <img src="Lidia1.jpeg" alt="Kenangan 1">
+    <img src="Lidia2.jpeg" alt="Kenangan 2">
+    <img src="Lidia3.jpeg" alt="Kenangan 3">
+    <img src="Lidia4.jpeg" alt="Kenangan 4">
+  </div>
+
+  <div class="text-box">
+    Hari ini adalah hari yang mas syukuri.  
+    Hari di mana dunia menghadirkan seseorang yang begitu berharga buat mas.  
+    Terima kasih sudah hadir dan mengisi hidup mas dengan penuh warna.
+    <br><br>
+    Selamat ulang tahun.  
+    Semoga semua doa baik adek dikabulkan dan langkah adek selalu dimudahkan.  
+    Mas bangga memiliki adek. ❤️
+    <p style="margin-top:18px;font-style:italic">
+      — Dari mas, yang selalu mendoakan adek diam-diam 💕
+    </p>
+  </div>
+
+</div>
+
+<script>
+const bgm = document.getElementById("bgm");
+const playBtn = document.getElementById("playBtn");
+
+playBtn.addEventListener("click", () => {
+  bgm.play();
+  playBtn.textContent = "🎶 Lagu Diputar";
+  playBtn.disabled = true;
+  playBtn.style.opacity = "0.7";
+});
+
+
+
+const flowers = ["🌸", "🌹", "💮", "🌺"];
+
+function createFlower() {
+  const flower = document.createElement("div");
+  flower.className = "falling-flower";
+  flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+
+  flower.style.left = Math.random() * 100 + "vw";
+  flower.style.fontSize = Math.random() * 14 + 18 + "px";
+  flower.style.animationDuration = Math.random() * 6 + 8 + "s";
+
+  document.body.appendChild(flower);
+
+  setTimeout(() => {
+    flower.remove();
+  }, 15000);
+}
+
+
+setInterval(createFlower, 600);
+</script>
+
+</body>
+</html>
